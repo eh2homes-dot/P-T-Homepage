@@ -1,7 +1,7 @@
 // Property and Technology homepage Worker.
 //
-// Static files in public/ are served by Cloudflare directly. This script only answers
-// /api/latest, which gathers the six "New this week" items from sources that are already
+// Static files in public/ are served by Cloudflare directly. This script answers /sponsor
+// (a redirect to the Origins sponsor page) and /api/latest, which gathers the six "New this week" items from sources that are already
 // public and returns them as JSON for the page to fill in:
 //
 //   newsletter (2)  Origins RSS feed on beehiiv            NEWSLETTER_FEED
@@ -16,6 +16,8 @@
 const CACHE_SECONDS = 900;      // how long one gathered result is reused
 const FETCH_TIMEOUT_MS = 8000;
 const TZ = 'America/New_York';
+// Where propertyandtechnology.com/sponsor sends people.
+const SPONSOR_URL = 'https://origins.propertyandtechnology.com/sponsor';
 
 // ---------- choices you can change ----------
 // Featured role: the newest open role at these levels, skipping support titles.
@@ -29,6 +31,8 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/api/latest') return latestResponse(env, ctx);
+    // Short link for sponsors: propertyandtechnology.com/sponsor opens the Origins sponsor page.
+    if (url.pathname === '/sponsor' || url.pathname === '/sponsor/') return Response.redirect(SPONSOR_URL, 302);
     return env.ASSETS.fetch(request);
   }
 };
