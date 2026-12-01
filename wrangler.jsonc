@@ -6,6 +6,14 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-11-30",
   "observability": { "enabled": true },
+  // Addresses the site answers on. These match what is set on the Worker's Domains tab in
+  // Cloudflare; keeping them here stops a deploy from dropping them. workers_dev keeps the
+  // p-t-homepage.eh2homes.workers.dev address working as well.
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "propertyandtechnology.com", "custom_domain": true },
+    { "pattern": "www.propertyandtechnology.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
