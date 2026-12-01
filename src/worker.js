@@ -90,7 +90,7 @@ async function getVideo(env) {
   if (!entry) return null;
   const id = tag(entry, 'yt:videoId');
   const href = (entry.match(/<link[^>]*rel="alternate"[^>]*href="([^"]+)"/) || [])[1];
-  const title = tag(entry, 'title');
+  const title = tag(entry, 'title').replace(/(\s*#[\w-]+)+\s*$/, '');   // drop trailing hashtags (Shorts titles carry them)
   if (!title) return null;
   return { title, url: safeUrl(decode(href || '')) || (id ? `https://www.youtube.com/watch?v=${id}` : null), meta: formatDate(new Date(tag(entry, 'published'))) };
 }
