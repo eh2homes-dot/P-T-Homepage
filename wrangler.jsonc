@@ -1,6 +1,7 @@
 {
   // Property and Technology homepage.
-  // public/ holds the site files. src/worker.js only answers /api/latest, which fills the
+  // public/ holds the site files. src/worker.js answers /sponsor (a short link to the Origins
+  // sponsor page) and /api/latest, which fills the
   // "New this week" section from the public feeds listed under "vars" below.
   "name": "p-t-homepage",
   "main": "src/worker.js",
@@ -17,15 +18,16 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    // Run the Worker first for /api/* only; every other path is served straight from public/.
-    "run_worker_first": ["/api/*"]
+    // Run the Worker first for /api/* and the /sponsor short link; every other path is served
+    // straight from public/.
+    "run_worker_first": ["/api/*", "/sponsor", "/sponsor/"]
   },
   "vars": {
     // Origins newsletter feed (beehiiv). If this feed is ever deleted and recreated, paste the new address here.
     "NEWSLETTER_FEED": "https://rss.beehiiv.com/feeds/3ocXmSJAcV.xml",
     // Origins podcast feed (beehiiv), the same one the podcast site reads.
     "PODCAST_FEED": "https://rss.beehiiv.com/podcasts/01a1b24d-e699-76d2-b11c-61513d0343c0.xml",
-    "PODCAST_URL": "https://origins-podcast.eh2homes.workers.dev",
+    "PODCAST_URL": "https://origins.propertyandtechnology.com",
     "YOUTUBE_CHANNEL_ID": "UCWFJG7mmioLxzvzTFs0_6eA",
     // Read-only: the jobs site's own published list. The jobs site is not changed by this.
     "JOBS_JSON": "https://www.propertyandtechnologyjobs.com/jobs.json",
