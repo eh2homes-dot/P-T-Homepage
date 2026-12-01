@@ -32,7 +32,7 @@ button:hover{color:#62e2b8}
 <video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="hero-poster.jpg" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%"><source src="hero-loop.mp4" type="video/mp4"></video>
 <div class="scrim" aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(21,18,20,.62) 0%, rgba(21,18,20,.5) 46%, rgba(21,18,20,0) 70%)"></div>
 
-<div style="position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 5%">
+<div style="position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px clamp(20px, 4vw, 56px)">
 <div>
 <button aria-label="Open menu" data-act="toggleMenu" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center">
 <svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h20M3 17h20"></path></svg>
@@ -50,7 +50,7 @@ button:hover{color:#62e2b8}
 </div>
 
 <div data-if id="if-searchOpen" hidden>
-<div style="position: absolute; z-index: 15; top: 84px; right: 5%; width: 420px; max-width: 90%; box-sizing: border-box; background: #211c20; border: 1px solid rgba(243,236,220,.2); padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="position: absolute; z-index: 15; top: 84px; right: clamp(20px, 4vw, 56px); width: 420px; max-width: 90%; box-sizing: border-box; background: #211c20; border: 1px solid rgba(243,236,220,.2); padding: 16px; display: flex; flex-direction: column; gap: 8px">
 <label for="site-search" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #b9b0a6">SEARCH THE SITE</label>
 <input id="site-search" type="search" placeholder="Newsletter, jobs, podcast and more" style="height: 44px; box-sizing: border-box; padding: 0 12px; background: #151214; color: #f3ecdc; border: 1px solid rgba(243,236,220,.3); font: inherit">
 <div id="results" data-if></div>
@@ -103,7 +103,7 @@ button:hover{color:#62e2b8}
 </div>
 </div>
 
-<div style="position: relative; z-index: 1; flex-grow: 1; width: 100%; max-width: 1340px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 40px; padding: 40px 5% 64px">
+<div style="position: relative; z-index: 1; flex-grow: 1; width: 100%; max-width: 1760px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 40px; padding: 40px clamp(20px, 4vw, 56px) 64px">
 <div style="display: flex; flex-direction: column; gap: 20px; max-width: 880px">
 <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: .18em; color: #62e2b8">THE HUB FOR PROPERTY AND TECHNOLOGY</p>
 <h1 id="top" style="margin: 0; font-size: 68px; line-height: 1.04; font-weight: 500; letter-spacing: -.01em; text-shadow: 0 2px 20px rgba(21,18,20,.95), 0 0 4px rgba(21,18,20,.9)">Where property operators and technology builders meet.</h1>
@@ -116,41 +116,31 @@ button:hover{color:#62e2b8}
 </div>
 </header>
 
-<main style="box-sizing: border-box; max-width: 1340px; margin: 0 auto; padding: 0 5%">
+<main style="box-sizing: border-box; max-width: 1760px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px)">
 
 <section aria-labelledby="eco-h" style="padding: 96px 0 72px">
 <p style="margin: 0 0 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .18em; color: #62e2b8">THE ECOSYSTEM</p>
 <h2 id="eco-h" style="margin: 0 0 40px; font-size: 44px; line-height: 1.1; font-weight: 500">Everything under one roof</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 0 40px">
-<a href="https://evanprothro-newsletter.beehiiv.com" style="flex: 1 1 320px; min-width: 0; padding: 28px 0; border-top: 1px solid rgba(243,236,220,.2); display: flex; flex-direction: column; gap: 8px">
+<a href="https://evanprothro-newsletter.beehiiv.com" style="flex: 1 1 260px; min-width: 0; padding: 28px 0; border-top: 1px solid rgba(243,236,220,.2); display: flex; flex-direction: column; gap: 8px">
 <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #b9b0a6">NEWSLETTER</span>
 <span style="font-size: 28px; line-height: 1.2">Origins <span aria-hidden="true">→</span></span>
 <span style="color: #d6cdbf">The weekly jobs issue: open roles and who moved.</span>
 </a>
-<a href="https://propertyandtechnologyjobs.com" style="flex: 1 1 320px; min-width: 0; padding: 28px 0; border-top: 1px solid rgba(243,236,220,.2); display: flex; flex-direction: column; gap: 8px">
+<a href="https://propertyandtechnologyjobs.com" style="flex: 1 1 260px; min-width: 0; padding: 28px 0; border-top: 1px solid rgba(243,236,220,.2); display: flex; flex-direction: column; gap: 8px">
 <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #b9b0a6">TALENT NETWORK</span>
 <span style="font-size: 28px; line-height: 1.2">Founders &amp; Friends <span aria-hidden="true">→</span></span>
 <span style="color: #d6cdbf">Roles across operators and proptech companies.</span>
 </a>
-<a href="https://origins-podcast.eh2homes.workers.dev" style="flex: 1 1 320px; min-width: 0; padding: 28px 0; border-top: 1px solid rgba(243,236,220,.2); display: flex; flex-direction: column; gap: 8px">
+<a href="https://origins-podcast.eh2homes.workers.dev" style="flex: 1 1 260px; min-width: 0; padding: 28px 0; border-top: 1px solid rgba(243,236,220,.2); display: flex; flex-direction: column; gap: 8px">
 <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #b9b0a6">PODCAST</span>
 <span style="font-size: 28px; line-height: 1.2">Origins: How Leaders Got Their Start <span aria-hidden="true">→</span></span>
 <span style="color: #d6cdbf">Leader interviews, each closing with a short jobs roundup.</span>
 </a>
-<a href="#" style="flex: 1 1 320px; min-width: 0; padding: 28px 0; border-top: 1px solid rgba(243,236,220,.2); display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #b9b0a6">COMMUNITY</span>
-<span style="font-size: 28px; line-height: 1.2">Syndeo <span aria-hidden="true">→</span></span>
-<span style="color: #d6cdbf">A curated, invite-only network for founders and CEOs in property and technology. Join by approval or apply directly. [APPLY LINK]</span>
-</a>
-<a href="https://www.youtube.com/channel/UCWFJG7mmioLxzvzTFs0_6eA" style="flex: 1 1 320px; min-width: 0; padding: 28px 0; border-top: 1px solid rgba(243,236,220,.2); display: flex; flex-direction: column; gap: 8px">
+<a href="https://www.youtube.com/channel/UCWFJG7mmioLxzvzTFs0_6eA" style="flex: 1 1 260px; min-width: 0; padding: 28px 0; border-top: 1px solid rgba(243,236,220,.2); display: flex; flex-direction: column; gap: 8px">
 <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #b9b0a6">VIDEO</span>
 <span style="font-size: 28px; line-height: 1.2">Founder origin stories <span aria-hidden="true">→</span></span>
 <span style="color: #d6cdbf">Full interviews and short clips on YouTube.</span>
-</a>
-<a href="#" style="flex: 1 1 320px; min-width: 0; padding: 28px 0; border-top: 1px solid rgba(243,236,220,.2); display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #b9b0a6">DIRECTORY · COMING SOON</span>
-<span style="font-size: 28px; line-height: 1.2">Operators and companies <span aria-hidden="true">→</span></span>
-<span style="color: #d6cdbf">[ONE LINE ON THE DIRECTORY, ONCE IT IS READY TO SHOW]</span>
 </a>
 </div>
 </section>
@@ -192,24 +182,6 @@ button:hover{color:#62e2b8}
 </div>
 </section>
 
-<section aria-labelledby="watch-h" style="padding: 72px 0; border-top: 1px solid rgba(243,236,220,.12)">
-<p style="margin: 0 0 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .18em; color: #62e2b8">WATCH AND LISTEN</p>
-<h2 id="watch-h" style="margin: 0 0 40px; font-size: 44px; line-height: 1.1; font-weight: 500">How leaders got their start</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 32px">
-<a href="https://origins-podcast.eh2homes.workers.dev" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<span style="aspect-ratio: 16 / 9; border: 1px dashed rgba(243,236,220,.45); display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .08em; color: #d6cdbf">[EPISODE THUMBNAIL]</span>
-<span style="font-size: 22px; line-height: 1.25">[EPISODE TITLE]</span>
-</a>
-<a href="https://www.youtube.com/channel/UCWFJG7mmioLxzvzTFs0_6eA" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<span style="aspect-ratio: 16 / 9; border: 1px dashed rgba(243,236,220,.45); display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .08em; color: #d6cdbf">[LONG-FORM INTERVIEW THUMBNAIL]</span>
-<span style="font-size: 22px; line-height: 1.25">[INTERVIEW TITLE]</span>
-</a>
-<a href="https://www.youtube.com/channel/UCWFJG7mmioLxzvzTFs0_6eA" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<span style="aspect-ratio: 16 / 9; border: 1px dashed rgba(243,236,220,.45); display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .08em; color: #d6cdbf">[FOUNDER ORIGIN CLIP THUMBNAIL]</span>
-<span style="font-size: 22px; line-height: 1.25">[CLIP TITLE]</span>
-</a>
-</div>
-</section>
 
 <section id="focus" aria-labelledby="focus-h" style="padding: 72px 0; border-top: 1px solid rgba(243,236,220,.12)">
 <p style="margin: 0 0 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .18em; color: #62e2b8">FOCUS AREAS</p>
@@ -230,10 +202,9 @@ button:hover{color:#62e2b8}
 </main>
 
 <footer style="border-top: 1px solid rgba(243,236,220,.12); background: #211c20">
-<div style="box-sizing: border-box; max-width: 1340px; margin: 0 auto; padding: 48px 5%; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
+<div style="box-sizing: border-box; max-width: 1760px; margin: 0 auto; padding: 48px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 24px; font-weight: 500">Property and Technology</span>
-<span style="color: #d6cdbf">[TAGLINE]</span>
 </div>
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 16px">
 <div style="display: flex; gap: 12px">
