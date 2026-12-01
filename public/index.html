@@ -21,6 +21,7 @@ button:hover{color:#62e2b8}
 .btn:hover{color:#151214}
 @media (max-width:640px){h1{font-size:44px !important}h2{font-size:34px !important}.sub{padding-top:8px !important}.wm{font-size:16px !important}.scrim{background:rgba(21,18,20,.62) !important}}
 [data-if]{display:contents}[data-if][hidden]{display:none}
+[data-slot]{visibility:hidden}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -158,35 +159,35 @@ button:hover{color:#62e2b8}
 <p style="margin: 0 0 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .18em; color: #62e2b8">THE LATEST</p>
 <h2 id="latest-h" style="margin: 0 0 40px; font-size: 44px; line-height: 1.1; font-weight: 500">New this week</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 0 56px">
-<a href="#" style="flex: 1 1 420px; min-width: 0; padding: 22px 0; border-top: 1px solid rgba(243,236,220,.2); display: flex; flex-direction: column; gap: 6px">
+<a data-slot="newsletter-0" href="#" style="flex: 1 1 420px; min-width: 0; padding: 22px 0; border-top: 1px solid rgba(243,236,220,.2); display: flex; flex-direction: column; gap: 6px">
 <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #b9b0a6">NEWSLETTER</span>
-<span style="font-size: 24px; line-height: 1.25">[LATEST ORIGINS ISSUE TITLE]</span>
-<span style="font-size: 16px; color: #d6cdbf">[DATE]</span>
+<span style="font-size: 24px; line-height: 1.25"></span>
+<span style="font-size: 16px; color: #d6cdbf"></span>
 </a>
-<a href="#" style="flex: 1 1 420px; min-width: 0; padding: 22px 0; border-top: 1px solid rgba(243,236,220,.2); display: flex; flex-direction: column; gap: 6px">
+<a data-slot="podcast" href="#" style="flex: 1 1 420px; min-width: 0; padding: 22px 0; border-top: 1px solid rgba(243,236,220,.2); display: flex; flex-direction: column; gap: 6px">
 <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #b9b0a6">PODCAST</span>
-<span style="font-size: 24px; line-height: 1.25">[LATEST EPISODE TITLE]</span>
-<span style="font-size: 16px; color: #d6cdbf">[GUEST NAME, COMPANY]</span>
+<span style="font-size: 24px; line-height: 1.25"></span>
+<span style="font-size: 16px; color: #d6cdbf"></span>
 </a>
-<a href="#" style="flex: 1 1 420px; min-width: 0; padding: 22px 0; border-top: 1px solid rgba(243,236,220,.2); display: flex; flex-direction: column; gap: 6px">
+<a data-slot="job" href="#" style="flex: 1 1 420px; min-width: 0; padding: 22px 0; border-top: 1px solid rgba(243,236,220,.2); display: flex; flex-direction: column; gap: 6px">
 <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #b9b0a6">JOBS</span>
-<span style="font-size: 24px; line-height: 1.25">[FEATURED ROLE, COMPANY]</span>
-<span style="font-size: 16px; color: #d6cdbf">[LOCATION]</span>
+<span style="font-size: 24px; line-height: 1.25"></span>
+<span style="font-size: 16px; color: #d6cdbf"></span>
 </a>
-<a href="#" style="flex: 1 1 420px; min-width: 0; padding: 22px 0; border-top: 1px solid rgba(243,236,220,.2); display: flex; flex-direction: column; gap: 6px">
+<a data-slot="video" href="#" style="flex: 1 1 420px; min-width: 0; padding: 22px 0; border-top: 1px solid rgba(243,236,220,.2); display: flex; flex-direction: column; gap: 6px">
 <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #b9b0a6">VIDEO</span>
-<span style="font-size: 24px; line-height: 1.25">[LATEST VIDEO TITLE]</span>
-<span style="font-size: 16px; color: #d6cdbf">[DATE]</span>
+<span style="font-size: 24px; line-height: 1.25"></span>
+<span style="font-size: 16px; color: #d6cdbf"></span>
 </a>
-<a href="#" style="flex: 1 1 420px; min-width: 0; padding: 22px 0; border-top: 1px solid rgba(243,236,220,.2); display: flex; flex-direction: column; gap: 6px">
+<a data-slot="newsletter-1" href="#" style="flex: 1 1 420px; min-width: 0; padding: 22px 0; border-top: 1px solid rgba(243,236,220,.2); display: flex; flex-direction: column; gap: 6px">
 <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #b9b0a6">NEWSLETTER</span>
-<span style="font-size: 24px; line-height: 1.25">[PREVIOUS ORIGINS ISSUE TITLE]</span>
-<span style="font-size: 16px; color: #d6cdbf">[DATE]</span>
+<span style="font-size: 24px; line-height: 1.25"></span>
+<span style="font-size: 16px; color: #d6cdbf"></span>
 </a>
-<a href="#" style="flex: 1 1 420px; min-width: 0; padding: 22px 0; border-top: 1px solid rgba(243,236,220,.2); display: flex; flex-direction: column; gap: 6px">
+<a data-slot="event" href="#" style="flex: 1 1 420px; min-width: 0; padding: 22px 0; border-top: 1px solid rgba(243,236,220,.2); display: flex; flex-direction: column; gap: 6px">
 <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #b9b0a6">EVENTS</span>
-<span style="font-size: 24px; line-height: 1.25">[NEXT INDUSTRY EVENT]</span>
-<span style="font-size: 16px; color: #d6cdbf">[DATE, CITY]</span>
+<span style="font-size: 24px; line-height: 1.25"></span>
+<span style="font-size: 16px; color: #d6cdbf"></span>
 </a>
 </div>
 </section>
@@ -322,6 +323,22 @@ document.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (state.menu || state.search)) { state.menu = false; state.sub = ''; state.search = false; render(); } });
 $('site-search').addEventListener('input', (e) => { state.q = e.target.value; renderResults(); });
 if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { const v = $('hero-video'); v.removeAttribute('autoplay'); v.pause(); }
+// "New this week": filled from /api/latest (see src/worker.js). A slot with nothing to show is hidden.
+function fillLatest(data) {
+  const n = data.newsletter || [];
+  const pick = { 'newsletter-0': n[0], 'newsletter-1': n[1], podcast: data.podcast, job: data.job, video: data.video, event: data.event };
+  let shown = 0;
+  document.querySelectorAll('[data-slot]').forEach((a) => {
+    const it = pick[a.dataset.slot];
+    if (!it || !it.title) { a.style.display = 'none'; return; }
+    const s = a.querySelectorAll('span');
+    s[1].textContent = it.title; s[2].textContent = it.meta || '';
+    if (it.url) a.href = it.url;
+    a.style.visibility = 'visible'; shown++;
+  });
+  if (!shown) $('latest').style.display = 'none';
+}
+fetch('/api/latest').then((r) => (r.ok ? r.json() : Promise.reject(new Error('latest ' + r.status)))).then(fillLatest).catch(() => fillLatest({}));
 renderFocus(); render();
 </script>
 </body>

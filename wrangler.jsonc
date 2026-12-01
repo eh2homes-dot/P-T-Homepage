@@ -1,1 +1,28 @@
-{ "name": "p-t-homepage", "compatibility_date": "2026-11-30", "assets": { "directory": "./public" } }
+{
+  // Property and Technology homepage.
+  // public/ holds the site files. src/worker.js only answers /api/latest, which fills the
+  // "New this week" section from the public feeds listed under "vars" below.
+  "name": "p-t-homepage",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-30",
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // Run the Worker first for /api/* only; every other path is served straight from public/.
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    // Origins newsletter feed (beehiiv). If this feed is ever deleted and recreated, paste the new address here.
+    "NEWSLETTER_FEED": "https://rss.beehiiv.com/feeds/3ocXmSJAcV.xml",
+    // Origins podcast feed (beehiiv), the same one the podcast site reads.
+    "PODCAST_FEED": "https://rss.beehiiv.com/podcasts/01a1b24d-e699-76d2-b11c-61513d0343c0.xml",
+    "PODCAST_URL": "https://origins-podcast.eh2homes.workers.dev",
+    "YOUTUBE_CHANNEL_ID": "UCWFJG7mmioLxzvzTFs0_6eA",
+    // Read-only: the jobs site's own published list. The jobs site is not changed by this.
+    "JOBS_JSON": "https://www.propertyandtechnologyjobs.com/jobs.json",
+    "JOBS_URL": "https://propertyandtechnologyjobs.com",
+    // Events file in the job-search repo. Stops updating if that repo is made private.
+    "EVENTS_JSON": "https://raw.githubusercontent.com/eh2homes-dot/syndeo-jobsearch/main/data/events.json"
+  }
+}
