@@ -40,7 +40,7 @@ export default {
 async function latestResponse(env, ctx) {
   const headers = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300' };
   const cache = typeof caches !== 'undefined' ? caches.default : null;
-  const cacheKey = new Request('https://latest-cache.internal/v2');
+  const cacheKey = new Request('https://latest-cache.internal/v3');
   if (cache) {
     const hit = await cache.match(cacheKey);
     if (hit) return new Response(await hit.text(), { headers });
@@ -93,7 +93,11 @@ async function getPodcast(env) {
   const items = parseRssItems(await (await get(env.PODCAST_FEED)).text());
   if (!items.length) return null;
   const ep = items[0];
-  return { title: ep.title, url: ep.link || env.PODCAST_URL, meta: formatDate(ep.date) };
+  // Open the episode's page on the Origins site (/episodes/<number> finds it); the feed's own
+  // link goes to beehiiv's copy. Without a number in the feed, open the episode list.
+  const site = safeUrl(env.PODCAST_URL);
+  const url = site ? `${site.replace(/\/+$/, '')}/episodes${ep.episode ? `/${ep.episode}` : ''}` : ep.link;
+  return { title: ep.title, url, meta: formatDate(ep.date) };
 }
 
 async function getVideo(env) {
@@ -148,7 +152,7 @@ export function parseRssItems(xml) {
   for (const block of xml.match(/<item[\s>][\s\S]*?<\/item>/g) || []) {
     const title = tag(block, 'title');
     if (!title) continue;
-    out.push({ title, link: safeUrl(tag(block, 'link')), date: new Date(tag(block, 'pubDate')) });
+    out.push({ title, link: safeUrl(tag(block, 'link')), date: new Date(tag(block, 'pubDate')), episode: parseInt(tag(block, 'itunes:episode'), 10) || null });
   }
   return out;
 }
