@@ -4,7 +4,7 @@
 // (a redirect to the Origins sponsor page) and /api/latest, which gathers the six "New this week" items from sources that are already
 // public and returns them as JSON for the page to fill in:
 //
-//   newsletter (2)  Origins RSS feed on beehiiv            NEWSLETTER_FEED
+//   newsletter (2)  Origins RSS feed on beehiiv            NEWSLETTER_FEED (links go to NEWSLETTER_URL)
 //   podcast         Origins podcast feed on beehiiv        PODCAST_FEED
 //   video           YouTube channel feed                   YOUTUBE_CHANNEL_ID
 //   job             jobs.json on the jobs site (read-only) JOBS_JSON
@@ -40,7 +40,7 @@ export default {
 async function latestResponse(env, ctx) {
   const headers = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300' };
   const cache = typeof caches !== 'undefined' ? caches.default : null;
-  const cacheKey = new Request('https://latest-cache.internal/v1');
+  const cacheKey = new Request('https://latest-cache.internal/v3');
   if (cache) {
     const hit = await cache.match(cacheKey);
     if (hit) return new Response(await hit.text(), { headers });
@@ -78,14 +78,26 @@ async function get(url) {
 
 async function getNewsletter(env) {
   const items = parseRssItems(await (await get(env.NEWSLETTER_FEED)).text());
-  return items.slice(0, 2).map((it) => ({ title: it.title, url: it.link, meta: formatDate(it.date) }));
+  return items.slice(0, 2).map((it) => ({ title: it.title, url: issueUrl(env, it.link), meta: formatDate(it.date) }));
+}
+
+// An issue's page on the Origins site. The feed links to beehiiv's copy (.../p/<slug>); the
+// Origins site serves the same issue at <NEWSLETTER_URL>/<slug>. Falls back to the feed's link.
+export function issueUrl(env, link) {
+  const base = safeUrl(env.NEWSLETTER_URL);
+  const slug = (String(link || '').match(/\/p\/([a-z0-9][a-z0-9-]*)\/?(?:[?#].*)?$/i) || [])[1];
+  return base && slug ? `${base.replace(/\/+$/, '')}/${slug.toLowerCase()}` : link;
 }
 
 async function getPodcast(env) {
   const items = parseRssItems(await (await get(env.PODCAST_FEED)).text());
   if (!items.length) return null;
   const ep = items[0];
-  return { title: ep.title, url: ep.link || env.PODCAST_URL, meta: formatDate(ep.date) };
+  // Open the episode's page on the Origins site (/episodes/<number> finds it); the feed's own
+  // link goes to beehiiv's copy. Without a number in the feed, open the episode list.
+  const site = safeUrl(env.PODCAST_URL);
+  const url = site ? `${site.replace(/\/+$/, '')}/episodes${ep.episode ? `/${ep.episode}` : ''}` : ep.link;
+  return { title: ep.title, url, meta: formatDate(ep.date) };
 }
 
 async function getVideo(env) {
@@ -140,7 +152,7 @@ export function parseRssItems(xml) {
   for (const block of xml.match(/<item[\s>][\s\S]*?<\/item>/g) || []) {
     const title = tag(block, 'title');
     if (!title) continue;
-    out.push({ title, link: safeUrl(tag(block, 'link')), date: new Date(tag(block, 'pubDate')) });
+    out.push({ title, link: safeUrl(tag(block, 'link')), date: new Date(tag(block, 'pubDate')), episode: parseInt(tag(block, 'itunes:episode'), 10) || null });
   }
   return out;
 }

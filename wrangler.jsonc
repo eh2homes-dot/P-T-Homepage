@@ -25,6 +25,8 @@
   "vars": {
     // Origins newsletter feed (beehiiv). If this feed is ever deleted and recreated, paste the new address here.
     "NEWSLETTER_FEED": "https://rss.beehiiv.com/feeds/3ocXmSJAcV.xml",
+    // Where each issue is read: the Origins site has every issue at this address plus its slug.
+    "NEWSLETTER_URL": "https://origins.propertyandtechnology.com/newsletter",
     // Origins podcast feed (beehiiv), the same one the podcast site reads.
     "PODCAST_FEED": "https://rss.beehiiv.com/podcasts/01a1b24d-e699-76d2-b11c-61513d0343c0.xml",
     "PODCAST_URL": "https://origins.propertyandtechnology.com",
@@ -41,6 +43,7 @@
   "previews": {
     "vars": {
       "NEWSLETTER_FEED": "https://rss.beehiiv.com/feeds/3ocXmSJAcV.xml",
+      "NEWSLETTER_URL": "https://origins.propertyandtechnology.com/newsletter",
       "PODCAST_FEED": "https://rss.beehiiv.com/podcasts/01a1b24d-e699-76d2-b11c-61513d0343c0.xml",
       "PODCAST_URL": "https://origins.propertyandtechnology.com",
       "YOUTUBE_CHANNEL_ID": "UCWFJG7mmioLxzvzTFs0_6eA",
