@@ -11,7 +11,8 @@
 //   event           events.json in the job-search repo     EVENTS_JSON
 //
 // A source that fails or has nothing to show comes back as null and the page hides that slot.
-// No keys or secrets are used. Addresses live in wrangler.jsonc under "vars".
+// Addresses live in wrangler.jsonc under "vars". The one secret, JOBSEARCH_TOKEN, is optional: a
+// GitHub token with read access to the job-search repo, needed once that repo is private.
 
 const CACHE_SECONDS = 900;      // how long one gathered result is reused
 const FETCH_TIMEOUT_MS = 8000;
@@ -74,6 +75,21 @@ async function get(url) {
   return res;
 }
 
+// A file from a GitHub repo. Its raw.githubusercontent.com address only works while the repo is
+// public; with a token, the same file is read through GitHub's API, which works when it is private.
+// If GitHub refuses the token, the public address is tried.
+async function getRepoFile(rawUrl, token) {
+  const [, repo, branch, path] = String(rawUrl).match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+\/[^/]+)\/([^/]+)\/(.+)$/) || [];
+  if (!token || !repo) return get(rawUrl);
+  const res = await fetch(`https://api.github.com/repos/${repo}/contents/${path}?ref=${branch}`, {
+    headers: { 'user-agent': 'p-t-homepage', accept: 'application/vnd.github.raw+json', authorization: `Bearer ${token}` },
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS)
+  });
+  if (res.ok) return res;
+  console.warn(`JOBSEARCH_TOKEN was refused (${res.status}); trying the public address`);
+  return get(rawUrl);
+}
+
 // ---------- sources ----------
 
 async function getNewsletter(env) {
@@ -119,7 +135,7 @@ async function getJob(env) {
 }
 
 async function getEvent(env, now) {
-  const data = await (await get(env.EVENTS_JSON)).json();
+  const data = await (await getRepoFile(env.EVENTS_JSON, env.JOBSEARCH_TOKEN)).json();
   const ev = pickNextEvent(data, now);
   if (!ev) return null;
   const place = [clean(ev.city), clean(ev.state)].filter(Boolean).join(', ') || clean(ev.format);

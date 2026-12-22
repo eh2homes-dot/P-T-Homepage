@@ -34,12 +34,14 @@
     // Read-only: the jobs site's own published list. The jobs site is not changed by this.
     "JOBS_JSON": "https://www.propertyandtechnologyjobs.com/jobs.json",
     "JOBS_URL": "https://propertyandtechnologyjobs.com",
-    // Events file in the job-search repo. Stops updating if that repo is made private.
+    // Events file in the job-search repo. If that repo is private, the Worker also needs the
+    // JOBSEARCH_TOKEN secret, set in Cloudflare and never written here.
     "EVENTS_JSON": "https://raw.githubusercontent.com/eh2homes-dot/syndeo-jobsearch/main/data/events.json"
   },
   // Settings for Cloudflare's preview builds of pull request branches (`wrangler preview`).
   // Cloudflare refuses to build a preview without this block. Previews read the same public
-  // feeds as the live site; there are no keys or secrets.
+  // feeds as the live site. They have no secrets, so the event slot is hidden in previews when the
+  // job-search repo is private.
   "previews": {
     "vars": {
       "NEWSLETTER_FEED": "https://rss.beehiiv.com/feeds/3ocXmSJAcV.xml",
